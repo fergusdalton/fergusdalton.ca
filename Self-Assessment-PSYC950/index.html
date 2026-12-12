@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-assessment-PSYC950</title>
+<style>
+  :root { color-scheme: light; --ink:#192f38; --muted:#52666d; --teal:#176b66; --deep:#104d49; --pale:#e9f3f0; --line:#d8e3e2; --paper:#fff; --bg:#f2f6f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  .shell { max-width:800px; margin:auto; padding:clamp(16px,5vw,48px) 16px; }
+  .masthead { display:flex; align-items:center; gap:10px; margin-bottom:22px; color:var(--deep); font-size:.82rem; font-weight:750; letter-spacing:.075em; text-transform:uppercase; }
+  .mark { width:12px; height:12px; border-radius:3px; background:var(--teal); transform:rotate(45deg); }
+  .panel { background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:clamp(20px,5vw,40px); box-shadow:0 8px 32px #193a3510; }
+  h1,h2,h3,p { margin-top:0; }
+  h1 { font-size:clamp(1.75rem,5vw,2.6rem); line-height:1.15; letter-spacing:-.045em; margin-bottom:16px; }
+  h2 { font-size:clamp(1.55rem,4vw,2rem); line-height:1.2; letter-spacing:-.03em; margin-bottom:10px; }
+  h3 { font-size:1rem; }
+  .eyebrow { color:var(--teal); font-size:.78rem; font-weight:750; letter-spacing:.09em; text-transform:uppercase; margin-bottom:10px; }
+  .muted { color:var(--muted); }
+  .note { background:var(--pale); border-radius:12px; padding:16px 18px; margin:22px 0; font-size:.93rem; }
+  .note p:last-child { margin-bottom:0; }
+  .privacy { font-size:.85rem; color:var(--muted); margin-top:18px; margin-bottom:0; }
+  button { font:inherit; font-weight:700; border-radius:10px; padding:11px 20px; cursor:pointer; border:1px solid transparent; min-height:46px; }
+  button.primary { color:#fff; background:var(--teal); }
+  button.primary:hover { background:var(--deep); }
+  button.secondary { color:var(--deep); background:white; border-color:var(--line); }
+  button.secondary:hover { background:var(--pale); }
+  button:focus-visible, input:focus-visible, h1:focus-visible,h2:focus-visible { outline:3px solid #ba711e; outline-offset:3px; }
+  .progress-top { display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:.84rem; margin-bottom:6px; }
+  .track { height:8px; border-radius:12px; background:#e5edeb; overflow:hidden; }
+  .fill { height:100%; background:var(--teal); border-radius:12px; transition:width .2s ease; }
+  .progress { margin-bottom:25px; }
+  fieldset { border:0; border-bottom:1px solid var(--line); margin:0 0 19px; padding:0 0 19px; min-width:0; }
+  legend { width:100%; padding:0; font-weight:650; font-size:1rem; line-height:1.5; margin-bottom:10px; }
+  .number { color:var(--muted); font-size:.83rem; font-weight:500; margin-right:6px; }
+  .choices { display:flex; align-items:stretch; gap:14px; }
+  .scale-options { display:grid; grid-template-columns:repeat(var(--options),minmax(0,1fr)); flex:1; gap:5px; }
+  .choice { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px; min-width:0; min-height:48px; padding:5px 2px; cursor:pointer; text-align:center; }
+  .choice input { appearance:none; -webkit-appearance:none; display:grid; place-content:center; flex:none; width:19px; height:19px; margin:0; border:1.5px solid #879b9d; border-radius:50%; background:white; cursor:pointer; }
+  .choice input::before { content:""; width:11px; height:11px; border-radius:50%; background:var(--teal); transform:scale(0); }
+  .choice input:checked { border-color:var(--teal); }
+  .choice input:checked::before { transform:scale(1); }
+  .choice span { font-size:.79rem; line-height:1.35; color:var(--muted); }
+  .choice:hover input { border-color:var(--teal); }
+  .choice input:checked + span { color:var(--deep); font-weight:700; }
+  .choice.na { border-left:1px solid var(--line); padding-left:14px; flex:0 0 100px; }
+  .choice.na input { border-style:dashed; }
+  .choice.na input:checked { border-style:solid; border-color:var(--muted); }
+  .choice.na input::before { background:var(--muted); }
+  .missing { border-bottom-color:#b34b39; }
+  .missing legend { color:#8c3226; }
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:24px; }
+  .error { color:#8c3226; font-size:.92rem; font-weight:600; margin:12px 0 0; }
+  .error:empty { display:none; }
+  .result { margin:22px 0 25px; }
+  .result-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:8px; }
+  .result-head h3 { margin:0; font-weight:700; }
+  .score { font-size:1.35rem; font-weight:750; color:var(--deep); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .score.na { font-size:.9rem; color:var(--muted); }
+  .result .track { height:13px; }
+  .result p { font-size:.88rem; color:var(--muted); margin:7px 0 0; }
+  .footer { text-align:center; color:var(--muted); font-size:.8rem; margin:18px 0 0; }
+  [hidden] { display:none !important; }
+  @media(max-width:600px) {
+    .choices { flex-direction:column; gap:5px; }
+    .scale-options { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 10px; }
+    .choice { flex-direction:row; text-align:left; justify-content:flex-start; gap:8px; padding:5px 2px; min-height:44px; }
+    .choice.na { flex:auto; align-self:flex-end; border-left:0; border-top:1px dashed var(--line); padding:8px 2px 0; min-height:42px; }
+  }
+  @media(max-width:340px) { .scale-options { grid-template-columns:1fr; } }
+  @media(prefers-reduced-motion:reduce) { .fill { transition:none; } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead"><span class="mark" aria-hidden="true"></span> PSYC950 · Final project</header>
+  <section class="panel" id="intro">
+    <h1 id="intro-heading" tabindex="-1">Digital parenting self-assessment</h1>
+    <!-- INTRODUCTION: Replace the two paragraphs below with your final text. -->
+    <p>This self-assessment tool is intended to help you think about you parenting practices in regard to screen time and social media. </p>
+    <p class="muted">Though most themes and recommendations come from current literature, this tool is not a validated psychological assessment. </p>
+    <!-- END INTRODUCTION -->
+    <div class="note"><p><strong>35 statements · 5 sections</strong></p><p>Choose the response that best reflects your usual habits. Select “Not applicable” when a statement does not apply to your circumstances.</p></div>
+    <button class="primary" id="start" type="button">Begin self-assessment</button>
+    <p class="privacy">Your answers are processed in this browser only. They are not collected, saved or sent anywhere.</p>
+  </section>
+  <section class="panel" id="assessment" hidden>
+    <div class="progress">
+      <div class="progress-top"><span id="section-count"></span><span id="answered-count" aria-live="polite"></span></div>
+      <div class="track" id="progress-track" role="progressbar" aria-label="Assessment completion" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0"><div class="fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <h2 id="section-heading" tabindex="-1"></h2>
+    <p id="section-instructions" class="muted"></p>
+    <form id="question-form" novalidate>
+      <div id="questions"></div>
+      <p class="error" id="error" role="alert"></p>
+      <div class="nav"><button class="secondary" id="back" type="button">Back</button><button class="primary" id="next" type="submit">Continue</button></div>
+    </form>
+  </section>
+  <section class="panel" id="results" hidden>
+    <h2 id="results-heading" tabindex="-1">Results</h2>
+    <p class="muted">Each percentage reflects how closely your reported practices and knowledge align with the recommendations represented in the research. Higher percentages indicate better behaviours.</p>
+    <div id="result-list"></div>
+    <div class="note"><strong>Use these results as a starting point.</strong><p>Consider which habits you might want to change. These scores are not clinical cutoffs or comparisons with other parents. Statements marked not applicable are excluded from their section's score.</p></div>
+    <div class="nav"><button class="secondary" id="review" type="button">Review my answers</button><button class="primary" id="restart" type="button">Start again</button></div>
+  </section>
+  <p class="footer">PSYC950 · Fergus Dalton</p>
+</main>
+<script>
+'use strict';
+// =================== QUESTION BANK ===================
+// Edit statements inside quotation marks. reverse: true means that a higher
+// response receives fewer points. The two scales are defined below.
+const sections = [
+  { title:'Digital literacy', scale:'agreement', description:'How much do you agree or disagree with each statement?', items:[
+    {text:'In the past year, I have checked what my privacy settings are on my social media accounts and have set them to match my needs'},
+    {text:'I always enable two-step authentication when possible'},
+    {text:'I never reuse the same password for multiple accounts'},
+    {text:'I independently verify information I see on social media'},
+    {text:'Most of my news comes from social media feeds', reverse:true},
+    {text:'I know what personal information of mine is collected when I use social media'}
+  ]},
+  { title:'Parental modelling', scale:'frequency', description:'How often do you engage in the following behaviours?', items:[
+    {text:'Lose track of time on social media', reverse:true},
+    {text:'Mindlessly pick up my phone and check social media while bored', reverse:true},
+    {text:'Use social media while watching TV or other entertainment at once', reverse:true},
+    {text:'Use my phone/tablet/laptop in bed or within 1h of bedtime', reverse:true},
+    {text:'Check my phone while my child is talking to me', reverse:true},
+    {text:'Use my phone during meals', reverse:true},
+    {text:'Follow the same screen-time rules I set for my child'},
+    {text:'Spend screen-free time with my child'}
+  ]},
+  { title:'Monitoring and safety', scale:'agreement', description:'How much do you agree or disagree with each statement?', items:[
+    {text:'I know what social media accounts my child has'},
+    {text:'I know how my child uses their social media accounts'},
+    {text:'My children under 15 know to check with me before making a new account', note:'Select Not applicable for older teens'},
+    {text:'I am generally aware of who my child communicates with online'},
+    {text:'I regularly check how much time my child spends on social media'},
+    {text:'I am familiar with all the features of the social media platforms that my child uses'},
+    {text:'I have reviewed my child’s social media privacy settings with them'},
+    {text:'I regularly have discussions with my child about the content of their social media feeds'},
+    {text:'I recognize when screen time or social media are interfering with other aspects of my child’s life'}
+  ]},
+  { title:'Communication', scale:'agreement', description:'How much do you agree or disagree with each statement?', items:[
+    {text:'I have regular conversations with my child about online safety'},
+    {text:'I have discussed with my child what personal information can and can’t be shared online'},
+    {text:'I have discussed with my child what to do if they encounter violent, sexual, or disturbing content'},
+    {text:'I have discussed with my child how social media is designed to be addictive'},
+    {text:'I have discussed with my child how social media can misrepresent reality'},
+    {text:'My child knows that they can tell me about uncomfortable online experiences without fear of punishment.'}
+  ]},
+  { title:'Rule-setting', scale:'frequency', description:'How often do you engage in the following behaviours?', items:[
+    {text:'Allow my child to keep their devices (tablet, computer, phone, TV, gaming devices) in their bedroom at night', reverse:true},
+    {text:'Set limits on screen use before problems arise'},
+    {text:'Allow screen use during family meals', reverse:true},
+    {text:'Establish limits on the types of content my child can access'},
+    {text:'Restrict or allow screen time as a punishment or reward for unrelated behaviour', reverse:true},
+    {text:'Consistently enforce screen-time limits'}
+  ]}
+];
+const scales = {
+  agreement:['Strongly disagree','Disagree','Neither agree nor disagree','Agree','Strongly agree'],
+  frequency:['Never','Rarely','Sometimes','Often']
+};
+// =================== SCORING ===================
+// Each applicable answer ranges from 0 to the maximum of its own scale.
+// Reverse-keyed items receive maximum minus the selected response.
+// Section percent = earned points / available points * 100.
+// N/A is excluded; an entirely N/A section has no score. No composite score.
+function sectionScore(section, answers) {
+  const max = scales[section.scale].length - 1;
+  let earned = 0, possible = 0;
+  section.items.forEach((item, i) => {
+    const answer = answers[i];
+    if (!Number.isInteger(answer) || answer < 0 || answer > max) return;
+    earned += item.reverse ? max - answer : answer;
+    possible += max;
+  });
+  return possible ? Math.round(100 * earned / possible) : null;
+}
+// =================== ASSESSMENT INTERFACE ===================
+const $ = id => document.getElementById(id);
+const total = sections.reduce((sum, section) => sum + section.items.length, 0);
+let responses = sections.map(s => Array(s.items.length).fill(null));
+let current = 0;
+function show(page, heading) {
+  ['intro','assessment','results'].forEach(id => { $(id).hidden = id !== page; });
+  $(heading).focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function progress() {
+  const answered = responses.flat().filter(v => v !== null).length;
+  $('answered-count').textContent = `${answered} of ${total} answered`;
+  $('progress-fill').style.width = `${100 * answered / total}%`;
+  $('progress-track').setAttribute('aria-valuenow',answered);
+}
+function renderSection() {
+  const section = sections[current];
+  $('section-count').textContent = `Section ${current + 1} of ${sections.length}`;
+  $('section-heading').textContent = section.title;
+  $('section-instructions').textContent = section.description;
+  $('next').textContent = current === sections.length-1 ? 'See my results' : 'Continue';
+  $('error').textContent = '';
+  const wrapper = $('questions'); wrapper.replaceChildren();
+  section.items.forEach((item,i) => {
+    const field = document.createElement('fieldset'); field.dataset.item = i;
+    const legend = document.createElement('legend');
+    const number = document.createElement('span'); number.className = 'number'; number.textContent = `${i+1}.`;
+    legend.append(number, (section.scale === 'frequency' ? ' I ' + item.text.charAt(0).toLowerCase() + item.text.slice(1) : ' ' + item.text));
+    field.append(legend);
+    if(item.note) { const note = document.createElement('p'); note.className='muted'; note.style.fontSize='.82rem'; note.textContent=item.note; field.append(note); }
+    const choices = document.createElement('div'); choices.className='choices';
+    const scaleOptions=document.createElement('div'); scaleOptions.className='scale-options'; scaleOptions.style.setProperty('--options',scales[section.scale].length); choices.append(scaleOptions);
+    [...scales[section.scale], 'Not applicable'].forEach((label, index) => {
+      const isNA = index === scales[section.scale].length;
+      const val = isNA ? 'na' : index;
+      const option = document.createElement('label'); option.className = 'choice' + (isNA ? ' na' : '');
+      const input = document.createElement('input'); input.type='radio'; input.name=`q-${current}-${i}`; input.value=val;
+      input.checked = responses[current][i] === val;
+      input.addEventListener('change', () => { responses[current][i]=val; field.classList.remove('missing'); if (!wrapper.querySelector('.missing')) $('error').textContent=''; progress(); });
+      const span = document.createElement('span'); span.textContent=label;
+      option.append(input,span); (isNA ? choices : scaleOptions).append(option);
+    });
+    field.append(choices); wrapper.append(field);
+  });
+  progress(); show('assessment','section-heading');
+}
+// Result colours interpolate from red through amber to green. The numeric
+// percentage remains visible, so colour is never the only indicator.
+function scoreColor(score) {
+  const red=[180,54,50], amber=[158,112,15], green=[31,124,76];
+  const [from,to,t] = score <= 50 ? [red,amber,score/50] : [amber,green,(score-50)/50];
+  return `rgb(${from.map((v,i)=>Math.round(v+(to[i]-v)*t)).join(',')})`;
+}
+function renderResults() {
+  const list=$('result-list'); list.replaceChildren();
+  sections.forEach((section,i) => {
+    const score=sectionScore(section,responses[i]);
+    const row=document.createElement('div'); row.className='result';
+    const head=document.createElement('div'); head.className='result-head';
+    const label=document.createElement('h3'); label.textContent=section.title;
+    const value=document.createElement('span'); value.className='score'+(score===null?' na':''); value.textContent=score===null?'Not scored':`${score}%`;
+    head.append(label,value); row.append(head);
+    if(score!==null) {
+      const track=document.createElement('div'); track.className='track'; track.setAttribute('role','meter'); track.setAttribute('aria-label',section.title); track.setAttribute('aria-valuemin','0'); track.setAttribute('aria-valuemax','100'); track.setAttribute('aria-valuenow',score);
+      const fill=document.createElement('div'); fill.className='fill'; fill.style.width=`${score}%`;
+      const color=scoreColor(score); fill.style.backgroundColor=color; value.style.color=color;
+      if(score===0) track.style.backgroundColor='#f5dedd';
+      track.append(fill); row.append(track);
+    } else { const note=document.createElement('p'); note.textContent='No applicable responses in this section.'; row.append(note); }
+    list.append(row);
+  });
+  show('results','results-heading');
+}
+$('start').addEventListener('click', () => { current=0; renderSection(); });
+$('back').addEventListener('click', () => { if(current===0) show('intro','intro-heading'); else {current--;renderSection();} });
+$('question-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const missing=responses[current].map((v,i)=>v===null?i:-1).filter(i=>i!==-1);
+  if(missing.length) {
+    missing.forEach(i => $('questions').querySelector(`[data-item="${i}"]`).classList.add('missing'));
+    $('error').textContent='Please answer each statement, or select Not applicable.';
+    const first=$('questions').querySelector('.missing'); first.querySelector('input').focus({preventScroll:true}); first.scrollIntoView({block:'center'}); return;
+  }
+  if(current===sections.length-1) renderResults(); else {current++;renderSection();}
+});
+$('review').addEventListener('click',()=>{current=0;renderSection();});
+$('restart').addEventListener('click',()=>{responses=sections.map(s=>Array(s.items.length).fill(null));current=0;show('intro','intro-heading');});
+$('progress-track').setAttribute('aria-valuemax',total);
+</script>
+</body>
+</html>
